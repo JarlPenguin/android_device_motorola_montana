@@ -1,0 +1,2 @@
+get_prop(sensors, moto_boot_prop)
+allow sensors sysfs:file read;
