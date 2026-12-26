@@ -83,6 +83,11 @@ BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
 1. **Back up your data** and the `persist`, `modemst1`, `modemst2`, `fsg` and
    `hw` partitions. Copy the backups to a computer. Losing these partitions can
    permanently cost you your IMEI.
+
+   These backups are unique to your phone and contain its IMEI. **Never share or
+   upload them, and never flash another phone's backup.** They are not needed to
+   build the ROM and are not part of it. Keep them only to restore the same phone
+   if something goes wrong.
 2. **Check the firmware.** The phone must be on the stock Android 8.1 (Oreo)
    firmware.
 3. **Check the partition sizes.** Boot into a custom recovery, connect the phone
