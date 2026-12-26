@@ -1,0 +1,24 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+android_app {
+    name: "MotoPocketMode",
+    srcs: ["src/**/*.java"],
+    certificate: "platform",
+    platform_apis: true,
+    system_ext_specific: true,
+    required: ["pocketmode_whitelist.xml"],
+
+    optimize: {
+        proguard_flags_files: ["proguard.flags"],
+    },
+}
+
+prebuilt_etc {
+    name: "pocketmode_whitelist.xml",
+    src: "pocketmode_whitelist.xml",
+    sub_dir: "sysconfig",
+    system_ext_specific: true,
+}
