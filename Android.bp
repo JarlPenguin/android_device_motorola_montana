@@ -1,6 +1,25 @@
+//
+// Copyright (C) 2024-2026 The LineageOS Project
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
 soong_namespace {
+    imports: [
+        "hardware/qcom-caf/common/libqti-perfd-client",
+    ],
 }
 
-subdirs = [
-    "*"
-]
+install_symlink {
+    name: "dsp_symlink",
+    vendor: true,
+    installed_location: "lib/dsp",
+    symlink_target: "/vendor/dsp",
+}
+
+install_symlink {
+    name: "firmware_mount_symlink",
+    vendor: true,
+    installed_location: "f",
+    symlink_target: "/vendor/firmware_mnt",
+}
