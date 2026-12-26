@@ -1,56 +1,123 @@
-# Moto G5s (montana): LineageOS 22.2 / Android 15
+# LineageOS 22.2 for the Moto G5S (montana)
 
-Fork de `JarlPenguin/android_device_motorola_montana`. A branch `lineage-22.2`
-parte da `lineage-18.1` oficial da LineageOS (commit `a81d123`), com a
-`android_device_motorola_msm8937-common` absorvida numa tree só.
+Device tree for building LineageOS 22.2 (Android 15) for the Motorola Moto G5S.
+
+> [!WARNING]
+> **This tree is untested.** It has not yet been compiled into a full ROM or
+> booted on a phone. Only use it if you know how to recover your device.
+
+## About this tree
 
 | | |
 |---|---|
-| SoC / GPU | MSM8937 (Snapdragon 430) / Adreno 505 |
-| Kernel | 4.9.337 com backports de eBPF (o 18.1 usava 3.18) |
-| Partições | dinâmicas (retrofit): `system` + `oem` viram `super` |
-| HALs | Treble, `hardware/qcom-caf/msm8953` |
-| Blobs | montana + deen_sprout, camada comum da tree 22.2 do sanders |
+| Device | Moto G5S (`montana`), not the G5S Plus (`sanders`) |
+| SoC / GPU | Qualcomm MSM8937 (Snapdragon 430) / Adreno 505 |
+| Kernel | 4.9.337 with eBPF backports (LineageOS 18.1 used 3.18) |
+| Partitions | Retrofitted dynamic partitions: `system` and `oem` are combined into `super` |
+| HALs | Treble, using `hardware/qcom-caf/msm8953` |
+| Proprietary blobs | `montana` and `deen_sprout`, with common blobs from the `sanders` 22.2 tree |
 
-**Estado: ainda não foi compilada como ROM completa nem ligada num aparelho.**
+This repository is a fork of
+[JarlPenguin/android_device_motorola_montana](https://github.com/JarlPenguin/android_device_motorola_montana).
+The `lineage-22.2` branch starts from the official LineageOS `lineage-18.1`
+branch (commit `a81d123`). It also includes the files it needs from
+`android_device_motorola_msm8937-common`, so no separate common tree is required.
 
-## Compilar
+**AI disclosure:** Anthropic's Claude Opus 5.6 was used to build this new
+LineageOS 22.2 tree.
 
-1. Sincronize a LineageOS 22.2 e copie `local_manifests/montana.xml` desta
-   tree para `.repo/local_manifests/`.
-   Rode `repo sync` de novo.
-2. Coloque esta tree em `device/motorola/montana`.
-3. Aplique o patch do kernel:
-   `git -C kernel/motorola/msm8953 am "$PWD/device/motorola/montana/patches/kernel/0001-ARM64-montana-bring-up-for-Android-15.patch"`
-   (a partir da raiz do código-fonte)
-4. Gere a vendor tree: `cd device/motorola/montana && ./tools/fetch-blobs.sh`
-5. `source build/envsetup.sh && breakfast montana && brunch montana`
+## Building
 
-## Antes de instalar
+You need a working LineageOS 22.2 build environment with the source already
+synced. Run every command from the root of the LineageOS source.
 
-- Faça backup de `persist`, `modemst1`, `modemst2`, `fsg` e `hw`. Perder esses
-  dados pode custar o IMEI.
-- O firmware precisa ser o da stock Oreo 8.1.
-- Com o celular no recovery, rode `tools/check-partitions.sh` (só leitura). Se
-  algo der `FAIL`, não instale: os tamanhos do `BoardConfig.mk` precisam mudar.
-- Instale primeiro o recovery desta build. O TWRP/OrangeFox antigo não monta
-  partições dinâmicas.
-- É preciso formatar `/data`. A `oem` e a `system` são regravadas; para voltar ao
-  18.1, reinstale a stock antes.
+1. Clone this tree:
 
-## Pontos em aberto
+   ```bash
+   git clone -b lineage-22.2 https://github.com/zanfss0/android_device_motorola_montana_lineage22 device/motorola/montana
+   ```
 
-- **Recovery:** a partição tem 16,1 MiB e a do sanders tem 20,1 MiB. Se a build
-  acusar imagem grande demais, use `BOARD_KERNEL_LZ4C_DT := true`, tire o
-  `fastbootd` do `device.mk` ou enxugue o `montana_recovery_defconfig`.
-- **Sem criptografia de `/data`.** O 18.1 usava FDE, que o Android 15 não tem
-  mais. A FBE depende de validar o ICE do MSM8937 neste kernel.
-- **RIL:** usa sempre `qcrild`, como as trees oficiais do MSM8937.
-- **Mantenha a SELinux em permissive no primeiro boot** para juntar os denials:
-  `BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive`.
+2. Install the local manifest and sync again. This downloads the kernel and
+   `hardware/motorola`:
 
-## Créditos
+   ```bash
+   mkdir -p .repo/local_manifests
+   cp device/motorola/montana/local_manifests/montana.xml .repo/local_manifests/
+   repo sync
+   ```
 
-LineageOS (Bruno Martins e demais autores das trees montana/msm8937-common e
-mithorium), JarlPenguin, mthlma, wiktorek140 (port do kernel 4.9 para o montana)
-e Sanders-Revived (kernel eBPF e tree 22.2 do sanders).
+3. Apply the montana patch to the kernel:
+
+   ```bash
+   git -C kernel/motorola/msm8953 am "$PWD/device/motorola/montana/patches/kernel/0001-ARM64-montana-bring-up-for-Android-15.patch"
+   ```
+
+4. Download the proprietary blobs and generate `vendor/motorola/montana`:
+
+   ```bash
+   ./device/motorola/montana/tools/fetch-blobs.sh
+   ```
+
+5. Build the ROM:
+
+   ```bash
+   source build/envsetup.sh
+   breakfast montana
+   brunch montana
+   ```
+
+For the first boot, SELinux should be permissive so that denials can be
+collected. Before step 5, add this line to `BoardConfig.mk`, after the other
+`BOARD_KERNEL_CMDLINE` lines:
+
+```make
+BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
+```
+
+## Before installing
+
+> [!CAUTION]
+> Installing this ROM overwrites `system` and `oem` and requires formatting
+> `/data`, which erases all apps, photos and files on the phone.
+
+1. **Back up your data** and the `persist`, `modemst1`, `modemst2`, `fsg` and
+   `hw` partitions. Copy the backups to a computer. Losing these partitions can
+   permanently cost you your IMEI.
+2. **Check the firmware.** The phone must be on the stock Android 8.1 (Oreo)
+   firmware.
+3. **Check the partition sizes.** Boot into a custom recovery, connect the phone
+   and run this read-only script from the source root:
+
+   ```bash
+   ./device/motorola/montana/tools/check-partitions.sh
+   ```
+
+   If any line says `FAIL`, **do not install**. The sizes in `BoardConfig.mk`
+   must be corrected first.
+4. **Install the recovery from this build first.** Older TWRP and OrangeFox
+   recoveries cannot mount dynamic partitions.
+5. **Format `/data`** before the first boot.
+
+To go back to LineageOS 18.1, restore the stock firmware first.
+
+## Known limitations
+
+- **No `/data` encryption.** LineageOS 18.1 used full-disk encryption (FDE),
+  which Android 15 no longer supports. File-based encryption (FBE) first needs
+  the MSM8937 inline crypto engine (ICE) to be validated on this kernel.
+- **The recovery image may be too large.** The partition is only 16.1 MiB, while
+  `sanders` has 20.1 MiB. If the build reports that the image is too big, try one
+  of these:
+  - set `BOARD_KERNEL_LZ4C_DT := true` in `BoardConfig.mk`;
+  - remove `fastbootd` from `device.mk`;
+  - disable unneeded options in the kernel's `montana_recovery_defconfig`.
+- **RIL:** the tree always uses `qcrild`, like the official MSM8937 trees.
+
+## Credits
+
+- **LineageOS:** Bruno Martins and the other authors of the `montana`,
+  `msm8937-common` and `mithorium` trees
+- **JarlPenguin:** the original tree this repository is forked from
+- **mthlma:** `montana` vendor blobs
+- **wiktorek140:** port of the 4.9 kernel to `montana`
+- **Sanders-Revived:** eBPF kernel and the `sanders` 22.2 tree
