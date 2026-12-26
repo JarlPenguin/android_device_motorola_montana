@@ -1,6 +1,7 @@
 # Moto G5s (montana): LineageOS 22.2 / Android 15
 
-Fork de `LineageOS/android_device_motorola_montana` (`lineage-18.1`), com a
+Fork de `JarlPenguin/android_device_motorola_montana`. A branch `lineage-22.2`
+parte da `lineage-18.1` oficial da LineageOS (commit `a81d123`), com a
 `android_device_motorola_msm8937-common` absorvida numa tree só.
 
 | | |
@@ -15,11 +16,13 @@ Fork de `LineageOS/android_device_motorola_montana` (`lineage-18.1`), com a
 
 ## Compilar
 
-1. Sincronize a LineageOS 22.2 e copie `montana.xml` para `.repo/local_manifests/`.
+1. Sincronize a LineageOS 22.2 e copie `local_manifests/montana.xml` desta
+   tree para `.repo/local_manifests/`.
    Rode `repo sync` de novo.
 2. Coloque esta tree em `device/motorola/montana`.
 3. Aplique o patch do kernel:
-   `git -C kernel/motorola/msm8953 am /caminho/0001-ARM64-montana-bring-up-for-Android-15.patch`
+   `git -C kernel/motorola/msm8953 am "$PWD/device/motorola/montana/patches/kernel/0001-ARM64-montana-bring-up-for-Android-15.patch"`
+   (a partir da raiz do código-fonte)
 4. Gere a vendor tree: `cd device/motorola/montana && ./tools/fetch-blobs.sh`
 5. `source build/envsetup.sh && breakfast montana && brunch montana`
 

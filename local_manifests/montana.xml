@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- .repo/local_manifests/montana.xml: LineageOS 22.2 para o Moto G5s (montana) -->
+<manifest>
+    <remote name="sanders-revived" fetch="https://github.com/Sanders-Revived" />
+
+    <!-- Kernel 4.9.337 + eBPF. Aplique o patch do montana por cima. -->
+    <project path="kernel/motorola/msm8953" name="kernel_motorola_msm8953" remote="sanders-revived" revision="eeeaf8764175b1bcca13a5c8a1a124c1dcc2353e" upstream="4.9.337-ebpf" clone-depth="1" />
+
+    <project path="hardware/motorola" name="LineageOS/android_hardware_motorola" remote="github" revision="lineage-22.2" />
+</manifest>
