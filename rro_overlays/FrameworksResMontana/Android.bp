@@ -1,0 +1,6 @@
+runtime_resource_overlay {
+    name: "FrameworksResMontana",
+    theme: "FrameworksResMontana",
+    vendor: true,
+    aaptflags: ["--keep-raw-values"],
+}

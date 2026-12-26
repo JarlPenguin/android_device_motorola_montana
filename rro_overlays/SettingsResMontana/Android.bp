@@ -1,0 +1,5 @@
+runtime_resource_overlay {
+    name: "SettingsResMontana",
+    theme: "SettingsResMontana",
+    vendor: true,
+}
