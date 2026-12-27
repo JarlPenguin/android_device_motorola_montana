@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
-# SPDX-FileCopyrightText: The LineageOS Project
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 zanfss0
+# SPDX-License-Identifier: GPL-3.0-only
 #
 # Builds vendor/motorola/montana for this tree. Run from device/motorola/montana
 # inside a synced LineageOS 22.2 source.

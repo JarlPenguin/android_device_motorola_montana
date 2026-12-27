@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
-# SPDX-FileCopyrightText: The LineageOS Project
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 zanfss0
+# SPDX-License-Identifier: GPL-3.0-only
 #
 # Read-only. Compares the partition sizes of a connected Moto G5s with
 # BoardConfig.mk. Needs root adb (custom recovery, or "adb root").
