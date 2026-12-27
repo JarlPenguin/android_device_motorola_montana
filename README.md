@@ -126,3 +126,23 @@ To go back to LineageOS 18.1, restore the stock firmware first.
 - **mthlma:** `montana` vendor blobs
 - **wiktorek140:** port of the 4.9 kernel to `montana`
 - **Sanders-Revived:** eBPF kernel and the `sanders` 22.2 tree
+
+## License
+
+Original contributions made for this `lineage-22.2` port are licensed under the
+[GNU General Public License, version 3](LICENSE). You may use, study, modify and
+share them. If you distribute a modified version, you must provide its source
+code under the same license.
+
+The GPLv3 does **not** replace the licenses of third-party files:
+
+- Files with their own license or copyright notice stay under those terms. Most
+  are Apache 2.0 or BSD, from LineageOS, AOSP, The Linux Foundation and others.
+- `idc/uinput-fpc.idc` and `keylayout/uinput-fpc.kl` are licensed under GPLv2.
+- The kernel patch in `patches/kernel` follows the Linux kernel license (GPLv2).
+- Some files in `configs/camera`, `configs/sensors` and `gps/etc` carry Qualcomm
+  proprietary notices. They are not covered by the GPLv3.
+- Files imported from other projects without a notice stay under the license of
+  the project they came from.
+- The proprietary blobs downloaded by `tools/fetch-blobs.sh` are not part of this
+  repository and are not covered by its license.
