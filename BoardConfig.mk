@@ -161,6 +161,8 @@ TARGET_PRODUCT_PROP += $(DEVICE_PATH)/properties/product.prop
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/properties/vendor.prop
 
 # Recovery
+# The full xxhdpi set does not fit in the partition. recovery/res replaces the
+# fonts, logos and icons with the xxhdpi ones from bootable/recovery.
 TARGET_RECOVERY_DENSITY := mdpi
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/etc/fstab.qcom
 

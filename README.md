@@ -42,8 +42,8 @@ tree adapts to the model reported by the bootloader.
 | XT1799-2 | On, with its own configuration |
 
 Single or dual SIM is also detected from the bootloader, including the number of
-SIM slots shown by Android. No model has been tested
-on a phone yet. If your XT1795 has NFC, please open an issue: the public
+SIM slots shown by Android. The ROM boots on a G5S, but most
+of the hardware still has to be tested. If your XT1795 has NFC, please open an issue: the public
 specifications for this model disagree.
 
 The Wi-Fi calibration is the one the stock ROM uses in Brazil, Argentina and India.
