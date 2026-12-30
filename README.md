@@ -3,8 +3,9 @@
 Device tree for building LineageOS 22.2 (Android 15) for the Motorola Moto G5S.
 
 > [!WARNING]
-> **This tree is untested.** It has not yet been compiled into a full ROM or
-> booted on a phone. Only use it if you know how to recover your device.
+> **This ROM has not been tested on a phone.** The tree compiles into a full
+> LineageOS 22.2 build (first completed on 2026-12-30), but that build has not
+> been booted yet. Only use it if you know how to recover your device.
 
 ## About this tree
 
