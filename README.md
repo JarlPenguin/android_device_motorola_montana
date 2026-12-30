@@ -27,6 +27,24 @@ branch (commit `a81d123`). It also includes the files it needs from
 **AI disclosure:** Anthropic's Claude Opus 5.6 was used to build this new
 LineageOS 22.2 tree.
 
+## Supported models
+
+One build covers every model. All of them share the `montana` codename, and the
+tree adapts to the model reported by the bootloader.
+
+| Model | NFC |
+|---|---|
+| XT1792 | Off |
+| XT1793 | On |
+| XT1794 | On |
+| XT1795 | Off |
+| XT1797 | On |
+| XT1799-2 | On, with its own configuration |
+
+Single or dual SIM is also detected from the bootloader. No model has been tested
+on a phone yet. If your XT1795 has NFC, please open an issue: the public
+specifications for this model disagree.
+
 ## Building
 
 You need a working LineageOS 22.2 build environment with the source already
