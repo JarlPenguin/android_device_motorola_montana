@@ -2,10 +2,24 @@
 
 Device tree for building LineageOS 22.2 (Android 15) for the Motorola Moto G5S.
 
+**LineageOS 22.2 boots on the Moto G5S** (first boot on 2026-12-30).
+
 > [!WARNING]
-> **This ROM has not been tested on a phone.** The tree compiles into a full
-> LineageOS 22.2 build (first completed on 2026-12-30), but that build has not
-> been booted yet. Only use it if you know how to recover your device.
+> This is still an early test version. Most of the hardware has not been checked
+> yet, so it is not ready for daily use. Only install it if you know how to
+> recover your device.
+
+## Status
+
+| Item | Result |
+|---|---|
+| Full ROM build | Works |
+| Boot to the home screen | Works |
+| LineageOS recovery | Starts; the larger menus still have to be checked on a phone |
+| Wi-Fi and Bluetooth | Turn on; not fully tested |
+| SELinux | Enforcing in this tree, but the build that booted was permissive |
+| Calls, SMS and mobile data | Not tested |
+| Audio, cameras, flashlight, fingerprint, GPS, sensors, NFC | Not tested |
 
 ## About this tree
 
@@ -42,9 +56,8 @@ tree adapts to the model reported by the bootloader.
 | XT1799-2 | On, with its own configuration |
 
 Single or dual SIM is also detected from the bootloader, including the number of
-SIM slots shown by Android. The ROM boots on a G5S, but most
-of the hardware still has to be tested. If your XT1795 has NFC, please open an issue: the public
-specifications for this model disagree.
+SIM slots shown by Android. If your XT1795 has NFC, please open an issue: the
+public specifications for this model disagree.
 
 The Wi-Fi calibration is the one the stock ROM uses in Brazil, Argentina and India.
 For European models (XT1793 and XT1794), the default stock calibration is a better
