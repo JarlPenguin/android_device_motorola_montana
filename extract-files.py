@@ -68,6 +68,10 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/lib/libmmcamera2_sensor_modules.so': blob_fixup()
         .binary_regex_replace(b'/system/etc/camera/', b'/vendor/etc/camera/')
         .binary_regex_replace(b'msm8953_mot_deen_camera.xml', b'msm8937_mot_camera_conf.xml'),
+    'vendor/lib/libmmcamera_faceproc.so': blob_fixup()
+        .clear_symbol_version('__aeabi_memcpy')
+        .clear_symbol_version('__aeabi_memset')
+        .clear_symbol_version('__gnu_Unwind_Find_exidx'),
     'vendor/lib/libmmcamera_ppeiscore.so': blob_fixup()
         .patchelf_version('0_9')
         .replace_needed('libgui.so', 'libgui_shim_vendor.so')
