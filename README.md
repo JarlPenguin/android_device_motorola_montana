@@ -91,12 +91,11 @@ synced. Run every command from the root of the LineageOS source.
    brunch montana
    ```
 
-For the first boot, SELinux should be permissive so that denials can be
-collected. Before step 5, add this line to `BoardConfig.mk`, after the other
-`BOARD_KERNEL_CMDLINE` lines:
+SELinux stays **enforcing**, also on the first boot. If something does not work,
+collect the denials and add the missing rules to `sepolicy/vendor`:
 
-```make
-BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
+```bash
+adb shell dmesg | grep 'avc: *denied'
 ```
 
 ## Before installing
