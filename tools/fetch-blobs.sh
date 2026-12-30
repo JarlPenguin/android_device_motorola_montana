@@ -19,6 +19,12 @@ MONTANA_REV=ffadfde1a3340b116de9026e84f81ba9c5a609f5
 COMMON_REPO=${COMMON_REPO:-https://github.com/Sanders-Revived/vendor_motorola_sanders}
 COMMON_REV=934b85913c606ca77fc280ccc7263c391a95ae1a
 
+# Wi-Fi calibration from a public dump of the stock RETBR firmware, OPPS28.65-37-7-11
+STOCK_URL=https://dumps.tadiphone.dev/dumps/motorola/montana/plain/system
+STOCK_REV=8de80c98355aab22cca10904bde356e67854baa5
+WIFI_NV=vendor/etc/wifi/WCNSS_qcom_wlan_nv_Brazil.bin
+WIFI_NV_SHA1=aeb3810b0e795cc57ffb94737760ba755fa37068
+
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 
@@ -34,6 +40,12 @@ echo "Fetching common blobs..."
 fetch "$COMMON_REPO" "$COMMON_REV" "$WORK/common" proprietary
 echo "Fetching montana blobs..."
 fetch "$MONTANA_REPO" "$MONTANA_REV" "$WORK/montana" montana msm8937-common
+
+echo "Fetching the stock Wi-Fi calibration..."
+nv=$WORK/montana/montana/proprietary/$WIFI_NV
+mkdir -p "$(dirname "$nv")"
+curl -fsS --retry 5 --retry-all-errors --max-time 300 -o "$nv" "$STOCK_URL/$WIFI_NV?id=$STOCK_REV"
+echo "$WIFI_NV_SHA1  $nv" | sha1sum --quiet -c -
 
 mkdir "$WORK/dump"
 cp -a "$WORK/common/proprietary/." "$WORK/dump/"

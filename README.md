@@ -45,6 +45,12 @@ Single or dual SIM is also detected from the bootloader. No model has been teste
 on a phone yet. If your XT1795 has NFC, please open an issue: the public
 specifications for this model disagree.
 
+The Wi-Fi calibration is the one the stock ROM uses in Brazil, Argentina and India.
+For European models (XT1793 and XT1794), the default stock calibration is a better
+match. To use it, before downloading the blobs, replace `WCNSS_qcom_wlan_nv_Brazil.bin`
+with `WCNSS_qcom_wlan_nv.bin` in `proprietary-files.txt` and `tools/fetch-blobs.sh`,
+and set `WIFI_NV_SHA1` to `911832fe95a3aa030149e554d88477f0322a7ee2`.
+
 ## Building
 
 You need a working LineageOS 22.2 build environment with the source already

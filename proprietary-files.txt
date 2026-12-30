@@ -235,6 +235,9 @@ vendor/etc/perf/perfconfigstore.xml
 vendor/etc/perf/targetconfig.xml
 vendor/etc/perf/targetresourceconfigs.xml
 
+# Wi-Fi calibration - Brazil - from montana RETBR - OPPS28.65-37-7-11
+vendor/etc/wifi/WCNSS_qcom_wlan_nv_Brazil.bin:vendor/firmware/wlan/prima/WCNSS_qcom_wlan_nv.bin
+
 ## common (4.9 kernel, Android 15)
 
 # ADSP - from deen_sprout
