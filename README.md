@@ -126,6 +126,9 @@ adb shell dmesg | grep 'avc: *denied'
    must be corrected first.
 4. **Install the recovery from this build first.** Older TWRP and OrangeFox
    recoveries cannot mount dynamic partitions.
+   Recovery images built with a kernel patch from before 30 December 2026 do not
+   start. Apply the current patch again and rebuild, or replace the kernel inside
+   the image with `tools/fix-recovery.py`.
 5. **Format `/data`** before the first boot.
 
 To go back to LineageOS 18.1, restore the stock firmware first.
