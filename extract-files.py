@@ -58,6 +58,11 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib/libubifocus.so',
     ): blob_fixup()
         .replace_needed('libstdc++.so', 'libstdc++_vendor.so'),
+    (
+        'vendor/lib/libllvd_smore.so',
+        'vendor/lib/libmmcamera_cac3_lib.so',
+    ): blob_fixup()
+        .add_needed('liblog.so'),
     'vendor/lib/libmmcamera2_pproc_modules.so': blob_fixup()
         .binary_regex_replace(b'ro.product.manufacturer', b'ro.product.nopefacturer'),
     'vendor/lib/libmmcamera2_sensor_modules.so': blob_fixup()
