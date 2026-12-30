@@ -18,6 +18,15 @@ on init && property:ro.boot.hardware.sku=XT1799-2
     setprop ro.boot.product.hardware.sku n
     mount none /vendor/etc/libnfc-nxp_retcn.conf /vendor/etc/libnfc-nxp.conf bind
 
+# Number of SIM slots, depends on the model
+on init && property:ro.boot.dualsim=true
+    setprop ro.telephony.sim_slots.count 2
+    setprop telephony.active_modems.max_count 2
+
+on init && property:ro.boot.dualsim=false
+    setprop ro.telephony.sim_slots.count 1
+    setprop telephony.active_modems.max_count 1
+
 on boot && property:ro.boot.product.hardware.sku=n
     start vendor.nfc_hal_service
 

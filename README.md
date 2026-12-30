@@ -41,7 +41,8 @@ tree adapts to the model reported by the bootloader.
 | XT1797 | On |
 | XT1799-2 | On, with its own configuration |
 
-Single or dual SIM is also detected from the bootloader. No model has been tested
+Single or dual SIM is also detected from the bootloader, including the number of
+SIM slots shown by Android. No model has been tested
 on a phone yet. If your XT1795 has NFC, please open an issue: the public
 specifications for this model disagree.
 
