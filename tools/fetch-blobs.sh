@@ -19,11 +19,15 @@ MONTANA_REV=ffadfde1a3340b116de9026e84f81ba9c5a609f5
 COMMON_REPO=${COMMON_REPO:-https://github.com/Sanders-Revived/vendor_motorola_sanders}
 COMMON_REV=934b85913c606ca77fc280ccc7263c391a95ae1a
 
-# Wi-Fi calibration from a public dump of the stock RETBR firmware, OPPS28.65-37-7-11
-STOCK_URL=https://dumps.tadiphone.dev/dumps/motorola/montana/plain/system
-STOCK_REV=8de80c98355aab22cca10904bde356e67854baa5
+# Stock Wi-Fi calibration. Both sources have the same file, which is always
+# checked against WIFI_NV_SHA1. The second one, a dump of the stock RETBR firmware
+# (OPPS28.65-37-7-11), limits downloads, so it is only used if the first one fails.
 WIFI_NV=vendor/etc/wifi/WCNSS_qcom_wlan_nv_Brazil.bin
 WIFI_NV_SHA1=aeb3810b0e795cc57ffb94737760ba755fa37068
+WIFI_NV_URLS=(
+    "https://raw.githubusercontent.com/AsdMonio/rr-android_vendor_motorola_montana/55106a3a11fbf37156c1cae6d25903956932f98c/proprietary/etc/firmware/wlan/prima/${WIFI_NV##*/}"
+    "https://dumps.tadiphone.dev/dumps/motorola/montana/plain/system/$WIFI_NV?id=8de80c98355aab22cca10904bde356e67854baa5"
+)
 
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
@@ -44,8 +48,16 @@ fetch "$MONTANA_REPO" "$MONTANA_REV" "$WORK/montana" montana msm8937-common
 echo "Fetching the stock Wi-Fi calibration..."
 nv=$WORK/montana/montana/proprietary/$WIFI_NV
 mkdir -p "$(dirname "$nv")"
-curl -fsS --retry 5 --retry-all-errors --max-time 300 -o "$nv" "$STOCK_URL/$WIFI_NV?id=$STOCK_REV"
-echo "$WIFI_NV_SHA1  $nv" | sha1sum --quiet -c -
+nv_ok=
+for url in "${WIFI_NV_URLS[@]}"; do
+    if curl -fsS --retry 3 --retry-all-errors --connect-timeout 20 --max-time 60 -o "$nv" "$url" &&
+            echo "$WIFI_NV_SHA1  $nv" | sha1sum --quiet -c -; then
+        nv_ok=1
+        break
+    fi
+    echo "could not get the Wi-Fi calibration from $url" >&2
+done
+[ -n "$nv_ok" ] || exit 1
 
 mkdir "$WORK/dump"
 cp -a "$WORK/common/proprietary/." "$WORK/dump/"

@@ -169,6 +169,7 @@ To go back to LineageOS 18.1, restore the stock firmware first.
   `msm8937-common` and `mithorium` trees
 - **JarlPenguin:** the original tree this repository is forked from
 - **mthlma:** `montana` vendor blobs
+- **AsdMonio:** mirror of the stock `montana` Wi-Fi calibration
 - **wiktorek140:** port of the 4.9 kernel to `montana`
 - **Sanders-Revived:** eBPF kernel and the `sanders` 22.2 tree
 
