@@ -19,7 +19,8 @@ Device tree for building LineageOS 22.2 (Android 15) for the Motorola Moto G5S.
 | Wi-Fi and Bluetooth | Turn on; not fully tested |
 | SELinux | Enforcing in this tree, but the build that booted was permissive |
 | Calls, SMS and mobile data | Not tested |
-| Audio, cameras, flashlight, fingerprint, GPS, sensors, NFC | Not tested |
+| Camera | **Broken:** the preview works, but taking a photo or recording a video fails |
+| Audio, flashlight, fingerprint, GPS, sensors, NFC | Not tested |
 
 ## About this tree
 
@@ -148,6 +149,9 @@ To go back to LineageOS 18.1, restore the stock firmware first.
 
 ## Known limitations
 
+- **The camera cannot take photos or record videos.** The preview opens and
+  focuses, but the camera stops as soon as a capture starts, in every app tested.
+  It only opens again after a reboot. The cause is not known yet; logs are welcome.
 - **No `/data` encryption.** LineageOS 18.1 used full-disk encryption (FDE),
   which Android 15 no longer supports. File-based encryption (FBE) first needs
   the MSM8937 inline crypto engine (ICE) to be validated on this kernel.
