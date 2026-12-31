@@ -15,7 +15,7 @@ Device tree for building LineageOS 22.2 (Android 15) for the Motorola Moto G5S.
 |---|---|
 | Full ROM build | Works |
 | Boot to the home screen | Works |
-| LineageOS recovery | Starts; the larger menus still have to be checked on a phone |
+| LineageOS recovery | Works |
 | Wi-Fi and Bluetooth | Turn on; not fully tested |
 | SELinux | Enforcing in this tree, but the build that booted was permissive |
 | Calls, SMS and mobile data | Not tested |
