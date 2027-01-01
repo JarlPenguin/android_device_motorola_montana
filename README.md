@@ -145,6 +145,19 @@ adb shell dmesg | grep 'avc: *denied'
    the image with `tools/fix-recovery.py`.
 5. **Format `/data`** before the first boot.
 
+## Google apps (optional)
+
+Google apps are not included. The ROM leaves room for the reduced set of
+[MindTheGapps](https://wiki.lineageos.org/gapps/) for Android 15 (arm64), which has
+the Play Store and Play Services. The installer leaves out the large apps, such as
+the Google app and TalkBack, on its own. This has not been tested on a phone yet.
+
+1. Install the ROM, but do not start the system.
+2. In the recovery, select **Advanced > Reboot to recovery**.
+3. Sideload the MindTheGapps package, then start the system.
+
+If the ROM has already started without Google apps, format `/data` first.
+
 To go back to LineageOS 18.1, restore the stock firmware first.
 
 ## Known limitations
